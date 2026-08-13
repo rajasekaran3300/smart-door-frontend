@@ -1,0 +1,29 @@
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* The toggle group itself wraps its buttons on narrow screens (Material's
+   default flex behavior) — we just make sure the group can shrink to fit
+   instead of forcing horizontal scroll. */
+.filter-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+::ng-deep .filter-toggles .mat-button-toggle-label-content {
+  white-space: nowrap;
+}
+
+.custom-range {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.custom-range__field {
+  flex: 1 1 200px;
+  min-width: 0;
+}

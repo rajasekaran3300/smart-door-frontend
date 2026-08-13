@@ -1,0 +1,25 @@
+.page-title {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  margin-bottom: var(--space-5);
+}
+
+/* Mobile-first: single column. From ~900px, status card keeps full width
+   while summary + recent-events sit side by side — no fixed widths anywhere,
+   the grid tracks do the work. */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+@media (min-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.span-full {
+  grid-column: 1 / -1;
+}

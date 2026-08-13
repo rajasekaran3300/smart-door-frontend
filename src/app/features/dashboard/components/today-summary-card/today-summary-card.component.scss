@@ -1,0 +1,55 @@
+.summary-card {
+  padding: var(--space-6);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  height: 100%;
+}
+
+.summary-card__title {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-5);
+}
+
+/* auto-fit lets the two stats sit side-by-side when there's room and stack
+   cleanly on very narrow screens, without a manual breakpoint. */
+.summary-card__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--space-5);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.stat__icon {
+  flex: 0 0 auto;
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+}
+
+.stat__icon--open { color: var(--color-open); }
+.stat__icon--closed { color: var(--color-closed); }
+
+.stat__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.stat__count {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.stat__label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}

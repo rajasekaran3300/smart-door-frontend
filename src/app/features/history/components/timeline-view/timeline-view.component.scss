@@ -1,0 +1,56 @@
+.loading-state {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  padding: var(--space-6) 0;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.day-group {
+  padding: var(--space-5);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.day-group__header {
+  font-weight: 600;
+  font-size: var(--font-size-md);
+  color: #333;
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.event-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.event-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-left: 3px solid var(--color-border);
+  padding-left: var(--space-4);
+}
+
+.event-row__time {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+  white-space: nowrap;
+}
+
+.empty-state {
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: var(--space-8) 0;
+}

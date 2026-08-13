@@ -1,0 +1,52 @@
+.status-card {
+  padding: var(--space-6);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.status-card--loading {
+  color: var(--color-text-muted);
+}
+
+.status-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.house-name {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  /* Long house names truncate instead of pushing the badge off-screen on mobile */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-card__details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.detail__label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.detail__value {
+  font-size: var(--font-size-base);
+  font-weight: 500;
+}

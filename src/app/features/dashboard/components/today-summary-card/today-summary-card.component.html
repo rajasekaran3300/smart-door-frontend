@@ -1,0 +1,21 @@
+<mat-card class="summary-card">
+  <h3 class="summary-card__title">Today's Activity</h3>
+
+  <div class="summary-card__stats">
+    <div class="stat">
+      <mat-icon class="stat__icon stat__icon--open">meeting_room</mat-icon>
+      <div class="stat__text">
+        <span class="stat__count">{{ openCount }}</span>
+        <span class="stat__label">Times Opened</span>
+      </div>
+    </div>
+
+    <div class="stat">
+      <mat-icon class="stat__icon stat__icon--closed">door_front</mat-icon>
+      <div class="stat__text">
+        <span class="stat__count">{{ closeCount }}</span>
+        <span class="stat__label">Times Closed</span>
+      </div>
+    </div>
+  </div>
+</mat-card>

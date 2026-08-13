@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Global styles & design tokens
+   Color theme is unchanged (Material indigo-pink + existing status colors).
+   This file centralizes spacing/typography tokens so individual components
+   stop redeclaring the same values — that's the "duplicated CSS" fix.
+   ========================================================================== */
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+:root {
+  /* Existing color theme — unchanged */
+  --color-open: #e53935;
+  --color-closed: #43a047;
+  --color-bg: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-border: #e6e8eb;
+  --color-text-muted: #667085;
+
+  /* Spacing scale — reused everywhere instead of ad-hoc px values */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Fluid type scale — scales smoothly between mobile and desktop
+     without a wall of manual media queries for font sizes. */
+  --font-size-sm: clamp(0.8rem, 0.77rem + 0.15vw, 0.875rem);
+  --font-size-base: clamp(0.9rem, 0.87rem + 0.2vw, 1rem);
+  --font-size-md: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  --font-size-lg: clamp(1.15rem, 1.05rem + 0.5vw, 1.5rem);
+  --font-size-xl: clamp(1.4rem, 1.2rem + 1vw, 2rem);
+
+  /* Shared surface treatment for cards, so every card component agrees */
+  --card-radius: 12px;
+  --card-shadow: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+
+  /* Layout landmarks referenced by main-layout + pages, single source of truth */
+  --toolbar-height: 64px;
+  --sidenav-width: 220px;
+  --bottom-nav-height: 64px;
+  --page-max-width: 1280px;
+}
+
+body {
+  background: var(--color-bg);
+  font-size: var(--font-size-base);
+}
+
+/* Utility: page content wrapper used by every feature page.
+   Centers content, caps width on very large screens, and provides
+   consistent responsive side padding without each component redeclaring it. */
+.page-container {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: var(--space-4);
+  box-sizing: border-box;
+}
+
+@media (min-width: 600px) {
+  .page-container { padding: var(--space-6); }
+}
+
+/* Utility: responsive card grid — used by dashboard and elsewhere.
+   auto-fit + minmax means it reflows from 1 column on mobile to N columns
+   on wide screens without a single manual breakpoint. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-5);
+}
+
+/* Prevent any accidental horizontal scroll from long content (device
+   codes, long house names, etc.) on narrow viewports. */
+* { box-sizing: border-box; }
+img, svg { max-width: 100%; }
+
+h1, h2, h3 { margin: 0; }
+
+/* ==========================================================================
+   Shared auth-form utilities
+   Login and Signup had byte-for-byte identical component SCSS (.full-width,
+   .subtitle, .error, .footer-link). Centralizing here means one place to
+   change the look of every auth form instead of two files drifting apart.
+   ========================================================================== */
+.auth-form-field {
+  width: 100%;
+  margin-bottom: var(--space-2);
+}
+
+.auth-subtitle {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+  font-size: var(--font-size-base);
+}
+
+.auth-error {
+  color: #c62828;
+  font-size: var(--font-size-sm);
+  margin: var(--space-1) 0 var(--space-3);
+}
+
+.auth-footer-link {
+  text-align: center;
+  margin-top: var(--space-5);
+  font-size: var(--font-size-sm);
+}
+
+.auth-submit {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}

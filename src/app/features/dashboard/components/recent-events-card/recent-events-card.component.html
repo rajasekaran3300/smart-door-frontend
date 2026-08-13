@@ -1,0 +1,14 @@
+<mat-card class="events-card">
+  <h3 class="events-card__title">Recent Events</h3>
+
+  <ul class="events-list" *ngIf="events.length; else empty">
+    <li class="event-row" *ngFor="let e of events">
+      <app-status-badge [status]="e.status"></app-status-badge>
+      <span class="event-row__time">{{ e.eventTime | date:'h:mm a' }}</span>
+    </li>
+  </ul>
+
+  <ng-template #empty>
+    <p class="empty-state">No events yet today.</p>
+  </ng-template>
+</mat-card>

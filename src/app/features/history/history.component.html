@@ -1,0 +1,12 @@
+<div class="page-container">
+  <h1 class="page-title">History</h1>
+
+  <app-date-range-filter
+    (filterChange)="applyPresetFilter($event)"
+    (customRangeChange)="applyCustomRange($event)">
+  </app-date-range-filter>
+
+  <div class="timeline-wrapper">
+    <app-timeline-view [groups]="groupedHistory" [loading]="loading"></app-timeline-view>
+  </div>
+</div>

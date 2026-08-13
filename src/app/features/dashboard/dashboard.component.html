@@ -1,0 +1,15 @@
+<div class="page-container">
+  <h1 class="page-title">Dashboard</h1>
+
+  <div class="dashboard-grid">
+    <app-door-status-card class="span-full" [status]="status"></app-door-status-card>
+
+    <app-today-summary-card
+      *ngIf="status"
+      [openCount]="status.todayOpenCount"
+      [closeCount]="status.todayCloseCount">
+    </app-today-summary-card>
+
+    <app-recent-events-card [events]="recentEvents"></app-recent-events-card>
+  </div>
+</div>

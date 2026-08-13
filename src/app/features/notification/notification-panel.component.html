@@ -1,0 +1,32 @@
+<div class="page-container">
+  <h1 class="page-title">Notifications</h1>
+
+  <div class="loading-state" *ngIf="loading">
+    <mat-spinner diameter="32"></mat-spinner>
+    <span>Loading notifications…</span>
+  </div>
+
+  <div class="notification-list" *ngIf="!loading && notifications.length">
+    <mat-card class="notification-card" *ngFor="let n of notifications">
+      <mat-icon class="notification-card__icon">notifications_active</mat-icon>
+
+      <div class="notification-card__body">
+        <span class="notification-card__title">{{ n.title }}</span>
+        <span class="notification-card__message">{{ n.message }}</span>
+      </div>
+
+      <button
+        mat-icon-button
+        class="notification-card__dismiss"
+        (click)="dismiss(n)"
+        aria-label="Mark as read">
+        <mat-icon>done</mat-icon>
+      </button>
+    </mat-card>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && !notifications.length">
+    <mat-icon class="empty-state__icon">notifications_none</mat-icon>
+    <p>No new notifications. All quiet 🟢</p>
+  </div>
+</div>

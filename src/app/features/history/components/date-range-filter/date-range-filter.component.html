@@ -1,0 +1,28 @@
+<div class="filter-bar">
+  <mat-button-toggle-group
+    class="filter-toggles"
+    [value]="selected"
+    (change)="onFilterChange($event.value)"
+    aria-label="History date range">
+    <mat-button-toggle value="today">Today</mat-button-toggle>
+    <mat-button-toggle value="yesterday">Yesterday</mat-button-toggle>
+    <mat-button-toggle value="thisWeek">This Week</mat-button-toggle>
+    <mat-button-toggle value="custom">Custom Range</mat-button-toggle>
+  </mat-button-toggle-group>
+
+  <div class="custom-range" *ngIf="selected === 'custom'">
+    <mat-form-field appearance="outline" class="custom-range__field">
+      <mat-label>From</mat-label>
+      <input matInput [matDatepicker]="fromPicker" [(ngModel)]="customFrom" (dateChange)="emitCustomRange()">
+      <mat-datepicker-toggle matIconSuffix [for]="fromPicker"></mat-datepicker-toggle>
+      <mat-datepicker #fromPicker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="custom-range__field">
+      <mat-label>To</mat-label>
+      <input matInput [matDatepicker]="toPicker" [(ngModel)]="customTo" (dateChange)="emitCustomRange()">
+      <mat-datepicker-toggle matIconSuffix [for]="toPicker"></mat-datepicker-toggle>
+      <mat-datepicker #toPicker></mat-datepicker>
+    </mat-form-field>
+  </div>
+</div>

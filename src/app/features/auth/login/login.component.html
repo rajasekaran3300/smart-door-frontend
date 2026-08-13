@@ -1,0 +1,23 @@
+<h2>Welcome back</h2>
+<p class="auth-subtitle">Log in to your Smart Door dashboard</p>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-form-field appearance="outline" class="auth-form-field">
+    <mat-label>Username</mat-label>
+    <input matInput formControlName="username" autocomplete="username">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="auth-form-field">
+    <mat-label>Password</mat-label>
+    <input matInput type="password" formControlName="password" autocomplete="current-password">
+  </mat-form-field>
+
+  <p class="auth-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <button mat-raised-button color="primary" class="auth-submit" type="submit" [disabled]="form.invalid || loading">
+    <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+    <span *ngIf="!loading">Log In</span>
+  </button>
+</form>
+
+<p class="auth-footer-link">Don't have an account? <a routerLink="/signup">Sign up</a></p>

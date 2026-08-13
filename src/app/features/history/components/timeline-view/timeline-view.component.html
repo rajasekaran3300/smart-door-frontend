@@ -1,0 +1,19 @@
+<div class="loading-state" *ngIf="loading">
+  <mat-spinner diameter="32"></mat-spinner>
+  <span>Loading history…</span>
+</div>
+
+<div class="timeline" *ngIf="!loading && groups.length">
+  <mat-card class="day-group" *ngFor="let group of groups">
+    <div class="day-group__header">{{ group.dateLabel }}</div>
+
+    <ul class="event-list">
+      <li class="event-row" *ngFor="let entry of group.entries">
+        <span class="event-row__time">{{ entry.eventTime | date:'h:mm a' }}</span>
+        <app-status-badge [status]="entry.status"></app-status-badge>
+      </li>
+    </ul>
+  </mat-card>
+</div>
+
+<p class="empty-state" *ngIf="!loading && !groups.length">No events found for this range.</p>

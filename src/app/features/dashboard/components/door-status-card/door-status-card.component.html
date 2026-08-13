@@ -1,0 +1,27 @@
+<mat-card class="status-card" *ngIf="status; else loading">
+  <div class="status-card__header">
+    <span class="house-name">🏠 {{ status.houseName }}</span>
+    <app-status-badge [status]="status.currentStatus"></app-status-badge>
+  </div>
+
+  <div class="status-card__details">
+    <div class="detail">
+      <span class="detail__label">Last Opened</span>
+      <span class="detail__value">
+        {{ status.lastOpenedAt ? (status.lastOpenedAt | date:'d MMM y - h:mm a') : '—' }}
+      </span>
+    </div>
+    <div class="detail">
+      <span class="detail__label">Last Closed</span>
+      <span class="detail__value">
+        {{ status.lastClosedAt ? (status.lastClosedAt | date:'d MMM y - h:mm a') : '—' }}
+      </span>
+    </div>
+  </div>
+</mat-card>
+
+<ng-template #loading>
+  <mat-card class="status-card status-card--loading">
+    <p>Loading door status…</p>
+  </mat-card>
+</ng-template>

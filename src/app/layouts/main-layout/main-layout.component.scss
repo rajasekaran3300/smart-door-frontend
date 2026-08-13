@@ -1,0 +1,34 @@
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  gap: var(--space-2);
+}
+
+.house-name {
+  font-size: var(--font-size-md);
+  /* Truncate rather than wrap or overflow if a house name is long on a narrow screen */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spacer { flex: 1 1 auto; }
+
+.shell {
+  height: calc(100vh - var(--toolbar-height));
+}
+
+.sidenav {
+  width: var(--sidenav-width);
+}
+
+.content {
+  /* .page-container (in each feature template) handles inner padding/max-width,
+     so this stays free of layout assumptions and just hosts the router outlet. */
+  min-height: 100%;
+}
+
+.active {
+  background: rgba(0, 0, 0, 0.06);
+}
