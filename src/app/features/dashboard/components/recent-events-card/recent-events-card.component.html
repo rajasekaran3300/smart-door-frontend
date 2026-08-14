@@ -4,7 +4,9 @@
   <ul class="events-list" *ngIf="events.length; else empty">
     <li class="event-row" *ngFor="let e of events">
       <app-status-badge [status]="e.status"></app-status-badge>
-      <span class="event-row__time">{{ e.eventTime | date:'h:mm a' }}</span>
+      <span class="event-row__time">
+  {{ e.eventTime | date:'h:mm a':'Asia/Kolkata' }}
+</span>
     </li>
   </ul>
 

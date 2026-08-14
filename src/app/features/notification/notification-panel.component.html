@@ -10,11 +10,14 @@
     <mat-card class="notification-card" *ngFor="let n of notifications">
       <mat-icon class="notification-card__icon">notifications_active</mat-icon>
 
-      <div class="notification-card__body">
-        <span class="notification-card__title">{{ n.title }}</span>
-        <span class="notification-card__message">{{ n.message }}</span>
-      </div>
+     <div class="notification-card__body">
+  <span class="notification-card__title">{{ n.title }}</span>
+  <span class="notification-card__message">{{ n.message }}</span>
 
+  <span class="notification-card__time">
+    {{ n.createdAt | date:'d MMM y - h:mm a':'Asia/Kolkata' }}
+  </span>
+</div>
       <button
         mat-icon-button
         class="notification-card__dismiss"

@@ -9,7 +9,9 @@
 
     <ul class="event-list">
       <li class="event-row" *ngFor="let entry of group.entries">
-        <span class="event-row__time">{{ entry.eventTime | date:'h:mm a' }}</span>
+       <span class="event-row__time">
+  {{ entry.eventTime | date:'h:mm a':'Asia/Kolkata' }}
+</span>
         <app-status-badge [status]="entry.status"></app-status-badge>
       </li>
     </ul>

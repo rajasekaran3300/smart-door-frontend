@@ -6,7 +6,11 @@ import { TimelineViewComponent } from './components/timeline-view/timeline-view.
 import { DateRangeFilterComponent, DateRange } from './components/date-range-filter/date-range-filter.component';
 
 function toIsoDate(d: Date): string {
-  return d.toISOString().slice(0, 10);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
 }
 
 @Component({
@@ -60,7 +64,12 @@ export class HistoryComponent implements OnInit {
     const map = new Map<string, DoorHistoryEntry[]>();
 
     for (const entry of entries) {
-      const label = this.datePipe.transform(entry.eventTime, 'd MMMM y') ?? '';
+      const label =
+  this.datePipe.transform(
+    entry.eventTime,
+    'd MMMM y',
+    'Asia/Kolkata'
+  ) ?? '';
       if (!map.has(label)) map.set(label, []);
       map.get(label)!.push(entry);
     }

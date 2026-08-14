@@ -8,13 +8,16 @@
     <div class="detail">
       <span class="detail__label">Last Opened</span>
       <span class="detail__value">
-        {{ status.lastOpenedAt ? (status.lastOpenedAt | date:'d MMM y - h:mm a') : '—' }}
+       {{ status.lastOpenedAt ? (status.lastOpenedAt | date:'d MMM y - h:mm a') : '—' }}
       </span>
     </div>
     <div class="detail">
       <span class="detail__label">Last Closed</span>
       <span class="detail__value">
-        {{ status.lastClosedAt ? (status.lastClosedAt | date:'d MMM y - h:mm a') : '—' }}
+       {{ status.lastClosedAt
+  ? (status.lastClosedAt | date:'d MMM y - h:mm a':'Asia/Kolkata')
+  : '—'
+}}
       </span>
     </div>
   </div>
