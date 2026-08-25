@@ -8,7 +8,7 @@
     <mat-icon>menu</mat-icon>
   </button>
 
-  <span class="house-name">🏠 {{ houseName }}</span>
+  <a class="house-name-link" routerLink="/dashboard" aria-label="Go to dashboard">🏠 {{ houseName }}</a>
   <span class="spacer"></span>
 
   <button mat-icon-button (click)="logout()" aria-label="Log out">

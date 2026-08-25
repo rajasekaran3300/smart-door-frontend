@@ -5,12 +5,36 @@ import { DateGroupedHistory, DoorHistoryEntry, HistoryFilter } from '../../core/
 import { TimelineViewComponent } from './components/timeline-view/timeline-view.component';
 import { DateRangeFilterComponent, DateRange } from './components/date-range-filter/date-range-filter.component';
 
-function toIsoDate(d: Date): string {
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
+function toIstDateParts(date: Date): { year: number; month: number; day: number } {
+  const formatter = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  });
 
-  return `${year}-${month}-${day}`;
+  const parts = formatter.formatToParts(date);
+  const year = Number(parts.find(part => part.type === 'year')?.value ?? date.getFullYear());
+  const month = Number(parts.find(part => part.type === 'month')?.value ?? date.getMonth() + 1);
+  const day = Number(parts.find(part => part.type === 'day')?.value ?? date.getDate());
+
+  return { year, month, day };
+}
+
+function formatIstDate(date: Date): string {
+  const { year, month, day } = toIstDateParts(date);
+  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+function addDaysFromIst(date: Date, days: number): Date {
+  const { year, month, day } = toIstDateParts(date);
+  const utcDate = new Date(Date.UTC(year, month - 1, day));
+  utcDate.setUTCDate(utcDate.getUTCDate() + days);
+  return utcDate;
+}
+
+function toIstDateString(value: Date): string {
+  return formatIstDate(value);
 }
 
 @Component({
@@ -38,23 +62,24 @@ export class HistoryComponent implements OnInit {
     let to = new Date(today);
 
     if (filter === 'yesterday') {
-      from.setDate(from.getDate() - 1);
-      to.setDate(to.getDate() - 1);
+      from = addDaysFromIst(today, -1);
+      to = addDaysFromIst(today, -1);
     } else if (filter === 'thisWeek') {
-      const day = today.getDay();
-      from.setDate(today.getDate() - day);
+      const dayIndex = new Date(today.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' })).getDay();
+      from = addDaysFromIst(today, -dayIndex);
+      to = new Date(today);
     }
 
-    this.fetchAndGroup(from, to);
+    this.fetchAndGroup(toIstDateString(from), toIstDateString(to));
   }
 
   applyCustomRange(range: DateRange): void {
-    this.fetchAndGroup(range.from, range.to);
+    this.fetchAndGroup(toIstDateString(range.from), toIstDateString(range.to));
   }
 
-  private fetchAndGroup(from: Date, to: Date): void {
+  private fetchAndGroup(from: string, to: string): void {
     this.loading = true;
-    this.doorService.getHistory(toIsoDate(from), toIsoDate(to)).subscribe(entries => {
+    this.doorService.getHistory(from, to).subscribe(entries => {
       this.groupedHistory = this.groupByDate(entries);
       this.loading = false;
     });
